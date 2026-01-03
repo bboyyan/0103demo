@@ -1,0 +1,46 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { Navbar } from "../components/Navbar";
+import { Hero } from "../components/Hero";
+import { Philosophy } from "../components/Philosophy";
+import { Treatments } from "../components/Treatments";
+import { Stats } from "../components/Stats";
+import { CTA } from "../components/CTA";
+import { Footer } from "../components/Footer";
+import { MobileFAB } from "../components/MobileFAB";
+---
+
+<Layout title="LUMIÈRE SPA | Awaken Your Inner Beauty">
+	<div class="min-h-screen p-0 md:p-8 flex items-center justify-center">
+		<!-- 主卡片容器 -->
+		<div
+			class="w-full max-w-[1400px] bg-[#FAFAFA] md:rounded-[40px] shadow-none md:shadow-2xl overflow-hidden relative mx-auto transition-all duration-500"
+		>
+			<Navbar client:load />
+
+			<Hero client:load />
+
+			<!-- 內容區塊 -->
+			<div
+				class="bg-[#FAFAFA] relative pt-20 md:pt-32 pb-20 px-6 md:px-16 overflow-hidden"
+			>
+				{/* 裝飾大字 */}
+				<div
+					class="absolute top-20 right-0 text-[100px] md:text-[200px] leading-none font-display text-neutral-100 opacity-60 pointer-events-none select-none z-0"
+				>
+					Luxe
+				</div>
+
+				<div class="container mx-auto relative z-10">
+					<Philosophy client:visible />
+					<Treatments client:visible />
+					<Stats client:visible />
+					<CTA client:visible />
+				</div>
+			</div>
+
+			<Footer />
+			<MobileFAB client:load />
+		</div>
+	</div>
+</Layout>
